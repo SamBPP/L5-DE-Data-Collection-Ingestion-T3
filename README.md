@@ -31,8 +31,10 @@ A practical mini-project for Level 5 Data Engineering learners to practise produ
 - `pip install -r requirements.txt`
 
 # Produce
-`python producer.py --topic events --schema clicks --max 50 --rate 10`
-`python producer.py --topic events --schema orders --max 0 --rate 5`
+```bash
+python producer.py --topic events --schema clicks --max 50 --rate 10
+python producer.py --topic events --schema orders --max 0 --rate 5
+```
 
 # Consume (choose a sink)
 ``` bash

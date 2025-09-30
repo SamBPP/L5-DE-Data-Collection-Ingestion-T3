@@ -45,6 +45,12 @@ def main():
         max_poll_interval_ms=300000,
     )
 
+    print("bootstrap_connected:", consumer.bootstrap_connected())
+    print("topics:", consumer.topics())  # should include 'events'
+    print("partitions(events):", consumer.partitions_for_topic(args.topic))  # e.g. {0}
+    consumer.poll(timeout_ms=1000)  # triggers group join/assignment
+    print("assignment:", consumer.assignment())  # should show TopicPartition entries
+
     sink = SINKS[args.sink](args.sink_path) if args.sink != "console" else SINKS[args.sink]()
 
     bad_count = 0
